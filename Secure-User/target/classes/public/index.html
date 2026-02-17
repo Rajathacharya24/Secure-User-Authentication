@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure User Authentication</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="auth-container" id="authContainer">
+            <!-- Login Tab -->
+            <div class="form-container" id="loginForm" style="display: block;">
+                <h1>Login</h1>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="loginUsername">Username</label>
+                        <input type="text" id="loginUsername" placeholder="Enter your username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="loginPassword">Password</label>
+                        <input type="password" id="loginPassword" placeholder="Enter your password" required>
+                    </div>
+                    <div class="error-message" id="loginError"></div>
+                    <button type="submit" class="btn-primary">Login</button>
+                </form>
+                <p style="margin-top: 20px; text-align: center;">
+                    Don't have an account? 
+                    <a href="#" onclick="toggleForms(event)">Register here</a>
+                </p>
+            </div>
+
+            <!-- Register Tab -->
+            <div class="form-container" id="registerForm" style="display: none;">
+                <h1>Register</h1>
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group">
+                        <label for="registerUsername">Username</label>
+                        <input type="text" id="registerUsername" placeholder="Choose a username (3-20 chars)" required>
+                        <small>Letters, numbers, and underscores only</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <input type="password" id="registerPassword" placeholder="Min 8 chars, 1 uppercase, 1 lowercase, 1 digit, 1 special char" required>
+                        <small>Must contain: uppercase, lowercase, number, special character (!@#$%^&*)</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+                        <input type="password" id="confirmPassword" placeholder="Confirm your password" required>
+                    </div>
+                    <div class="error-message" id="registerError"></div>
+                    <button type="submit" class="btn-primary">Register</button>
+                </form>
+                <p style="margin-top: 20px; text-align: center;">
+                    Already have an account? 
+                    <a href="#" onclick="toggleForms(event)">Login here</a>
+                </p>
+            </div>
+        </div>
+
+        <!-- Dashboard (shown after login) -->
+        <div class="dashboard-container" id="dashboardContainer" style="display: none;">
+            <div class="dashboard-header">
+                <h1>Welcome to Dashboard</h1>
+                <button class="btn-danger" onclick="handleLogout()">Logout</button>
+            </div>
+
+            <div class="user-profile">
+                <h2>Your Profile</h2>
+                <div id="profileInfo"></div>
+            </div>
+
+            <div class="protected-content">
+                <h2>Protected Content</h2>
+                <p id="dashboardMessage"></p>
+            </div>
+
+            <div class="token-info">
+                <h3>Your JWT Token</h3>
+                <div class="token-display" id="tokenDisplay"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
